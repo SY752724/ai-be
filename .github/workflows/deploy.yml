@@ -64,6 +64,21 @@ jobs:
         git commit -m "chore: deploy image ${{ steps.vars.outputs.tag }} [skip ci]" || echo "변경사항 없음, 커밋 생략"
         git push origin main
 
+
+    - name: Commit and push
+      run: |
+        git config user.name "github-actions[bot]"
+        git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+        git add .
+
+        if git diff --cached --quiet; then
+          echo "변경사항 없음, 커밋 및 Push 생략"
+        else
+          git commit -m "Update generated files"
+          git push origin main
+        fi
+
     - name: Build Complete
       run: |
         echo "✅ 이미지 빌드 + ECR 푸시 + deployment.yaml 자동 업데이트 완료!"
