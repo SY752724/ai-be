@@ -7,7 +7,7 @@ from sqlalchemy.orm import sessionmaker
 DATABASE_URL = os.getenv(
     "DATABASE_URL",
     # "mysql+pymysql://root:1234@43.201.8.142:3306/sjw2?charset=utf8mb4"
-      "mysql+pymysql://root:1234@localhost:3306/sjw2?charset=utf8mb4"
+      "mysql+pymysql://admin:080911sysy@my-repo-db.cx0cymk605nr.ap-southeast-2.rds.amazonaws.com:3306/ai-db?charset=utf8mb4"
 )
 
 # SQLAlchemy 엔진 생성
